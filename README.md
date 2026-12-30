@@ -16,6 +16,7 @@ Predicting which telecom customers are likely to stop using the service ("churn"
    - Logistic regression (standard and `class_weight='balanced'`)
    - Random forest and XGBoost (standard, class-weighted, and trained on SMOTE-oversampled data)
 4. **Evaluation:** accuracy, precision/recall, log loss, Brier score, ROC AUC, confusion matrices, and logistic regression coefficients for feature importance.
+5. **Explainability:** SHAP values for the balanced XGBoost model, overall and for a single customer.
 
 ## Key results (test set, 20% hold-out)
 
@@ -29,6 +30,16 @@ Predicting which telecom customers are likely to stop using the service ("churn"
 | XGBoost (SMOTE) | – | 0.60 | 0.59 | – |
 
 Handling class imbalance trades precision for recall on churners. Losing a customer costs more than a false alarm, so the recommended models are **balanced XGBoost** and **balanced logistic regression**. Month-to-month contracts, fiber-optic internet and electronic-check payment are the strongest predictors of churn. Longer tenure and two-year contracts make churn less likely.
+
+## Explaining the model (SHAP)
+
+![SHAP summary plot](shap_summary.png)
+
+- Contract type and tenure have the largest effect. Two-year contracts and long tenure lower the predicted churn risk.
+- Higher monthly charges, fiber-optic internet and electronic-check payment raise it.
+- The customer with the highest score (0.98) did churn. The main reasons were one month of tenure, no long-term contract and a high monthly charge.
+
+SHAP explains how the model makes its predictions, not what causes customers to leave.
 
 ## Getting started
 
